@@ -23,9 +23,36 @@
 id = "sequential-learning"
 title = "Sequential learning"
 section = "learning"
-summary = "Algorithms, environments and histories: the probability space of a learner interacting with its environment."
-synonyms = ["algorithm-environment interaction", "histories", "policies", "online decision making"]
+summary = "Algorithms, environments and histories: the probability space of a learner interacting with its environment, stopping rules, sums of rewards and Wald's identities."
+synonyms = ["algorithm-environment interaction", "histories", "policies", "online decision making", "stopping rule", "Wald's identity"]
 folders = { LML = ["SequentialLearning"], LMLExplore = ["SequentialLearning"] }
+
+[[topic]]
+id = "sequential-deviations"
+title = "Deviations of the empirical means along a run"
+parent = "sequential-learning"
+summary = "Time-uniform and self-normalized deviations of the empirical means of the actions, for sub-Gaussian, Bernoulli and exponential-family rewards, and a weak law of large numbers uniform in the algorithm."
+synonyms = ["time-uniform concentration", "anytime confidence bound", "self-normalized deviation", "calibration function", "Krichevsky–Trofimov mixture", "law of large numbers"]
+folders.LMLExplore = [
+  "SequentialLearning/BernoulliDeviation", "SequentialLearning/CalibrationExp",
+  "SequentialLearning/EmpiricalLaw", "SequentialLearning/ExpFamilyDeviation",
+  "SequentialLearning/RateFunctionDeviation", "SequentialLearning/SelfNormalizedDeviation",
+  "SequentialLearning/StaticAllocation", "SequentialLearning/SubGaussianDeviation",
+  "SequentialLearning/WeakLaw",
+]
+
+[[topic]]
+id = "change-of-measure"
+title = "Change of measure and the divergence decomposition"
+parent = "sequential-learning"
+summary = "How well the history tells two environments apart: the divergence decomposition, likelihood ratios of histories, and the Bretagnolle–Huber and Pinsker inequalities that lower bounds rest on."
+synonyms = ["divergence decomposition", "change of measure", "likelihood ratio", "Bretagnolle–Huber", "Pinsker", "algorithm density", "lower bound"]
+folders.LML = ["SequentialLearning/AlgorithmDensity", "SequentialLearning/AlgorithmDensityBayes", "SequentialLearning/DivergenceDecomposition"]
+folders.LMLExplore = [
+  "SequentialLearning/BretagnolleHuber", "SequentialLearning/ChangeOfMeasure",
+  "SequentialLearning/DivergenceDecomposition", "SequentialLearning/HistoryDensity",
+  "SequentialLearning/LikelihoodRatio", "SequentialLearning/Pinsker",
+]
 
 [[topic]]
 id = "bandits"
@@ -40,10 +67,30 @@ folders = { LML = ["Online/Bandit"], LMLExplore = ["Bandits"] }
 id = "stochastic-bandits"
 title = "Stochastic bandits"
 parent = "bandits"
-summary = "UCB, KL-UCB, MOSS and explore-then-commit, their regret and asymptotic optimality, and the matching lower bounds."
-synonyms = ["UCB", "upper confidence bound", "KL-UCB", "MOSS", "explore-then-commit", "ETC", "Lai–Robbins", "lower bound"]
+summary = "UCB, KL-UCB, MOSS and explore-then-commit: index policies, their regret, and the asymptotic optimality of UCB-type algorithms."
+synonyms = ["UCB", "upper confidence bound", "KL-UCB", "MOSS", "explore-then-commit", "ETC", "index policy", "asymptotic optimality"]
 roadmap = "Bandits"
-folders = { LML = ["Online/Bandit/Algorithms/UCB", "Online/Bandit/Algorithms/ETC", "Online/Bandit/Algorithms/Regret/UCB", "Online/Bandit/Algorithms/Regret/ETC"], LMLExplore = ["Bandits/UCB", "Bandits/KLUCB", "Bandits/MOSS", "Bandits/AsymptoticallyOptimalUCB", "Bandits/AsymptoticOptimality", "Bandits/LaiRobbins", "Bandits/MinimaxLowerBound", "Bandits/InstanceDependentLowerBound", "Bandits/IndexAlgorithm", "Bandits/Concentration", "Bandits/Instances"] }
+folders.LML = [
+  "Online/Bandit/Algorithms/UCB", "Online/Bandit/Algorithms/ETC",
+  "Online/Bandit/Algorithms/Regret/UCB", "Online/Bandit/Algorithms/Regret/ETC",
+]
+folders.LMLExplore = [
+  "Bandits/UCB", "Bandits/KLUCB", "Bandits/MOSS", "Bandits/AsymptoticallyOptimalUCB",
+  "Bandits/AsymptoticOptimality", "Bandits/IndexAlgorithm", "Bandits/Concentration",
+  "Bandits/Instances",
+]
+
+[[topic]]
+id = "bandit-lower-bounds"
+title = "Lower bounds on the regret"
+parent = "bandits"
+summary = "What no algorithm can beat on stochastic bandits: the Lai–Robbins asymptotic lower bound, the minimax lower bound and finite-time instance-dependent lower bounds."
+synonyms = ["Lai–Robbins", "lower bound", "minimax lower bound", "instance-dependent lower bound", "consistent algorithms"]
+roadmap = "Bandits"
+folders.LMLExplore = [
+  "Bandits/LaiRobbins", "Bandits/MinimaxLowerBound", "Bandits/InstanceDependentLowerBound",
+  "Bandits/BipolarRateLowerBound",
+]
 
 [[topic]]
 id = "thompson-sampling"
@@ -52,7 +99,8 @@ parent = "bandits"
 summary = "Thompson sampling for Gaussian, Bernoulli and Poisson arms, and Bayesian regret."
 synonyms = ["posterior sampling", "Bayesian regret", "Jeffreys prior"]
 roadmap = "Bandits"
-folders = { LML = ["Online/Bandit/Algorithms/TS", "Online/Bandit/Algorithms/Regret/BayesRegretTS", "Online/Bandit/BayesRegret"], LMLExplore = ["Bandits/ThompsonSampling"] }
+folders.LML = ["Online/Bandit/Algorithms/TS", "Online/Bandit/Algorithms/Regret/BayesRegretTS", "Online/Bandit/BayesRegret"]
+folders.LMLExplore = ["Bandits/ThompsonSampling"]
 
 [[topic]]
 id = "adversarial-bandits"
@@ -61,7 +109,10 @@ parent = "bandits"
 summary = "Exp3, Exp4, Tsallis-INF and follow the perturbed leader, against oblivious and adaptive adversaries."
 synonyms = ["Exp3", "Exp4", "Tsallis-INF", "expert advice", "non-stochastic bandits", "best of both worlds", "importance weighting"]
 roadmap = "Bandits"
-folders = { LMLExplore = ["Bandits/Adversarial", "Bandits/Exp3", "Bandits/Exp4", "Bandits/TsallisINF", "Bandits/ImportanceWeighted", "Bandits/PerturbedLeader", "Bandits/StochasticMirrorDescent"] }
+folders.LMLExplore = [
+  "Bandits/Adversarial", "Bandits/Exp3", "Bandits/Exp4", "Bandits/TsallisINF",
+  "Bandits/ImportanceWeighted", "Bandits/PerturbedLeader", "Bandits/StochasticMirrorDescent",
+]
 
 [[topic]]
 id = "linear-bandits"
@@ -80,14 +131,96 @@ featured = true
 summary = "Pure exploration: find the best arm, or answer another question about the arms, with fixed confidence or a fixed budget."
 synonyms = ["pure exploration", "best-arm identification", "BAI", "fixed confidence", "fixed budget", "Track-and-Stop", "sample complexity", "GLRT"]
 roadmap = "Identification"
-folders = { LML = ["SequentialLearning/IdentificationAlg"], LMLExplore = ["Identification"] }
+folders = { LML = ["SequentialLearning/IdentificationAlg"], LMLExplore = ["Identification", "Identification/Task/CorrectnessOnStop"] }
+
+[[topic]]
+id = "identification-tasks"
+title = "Identification tasks and the characteristic time"
+parent = "identification"
+summary = "What an algorithm must find out: best arm, ε-best arm, top-m, thresholds, half-spaces and linear tasks, with their alternatives, transportation costs, optimal allocations and characteristic time."
+synonyms = ["pure exploration game", "characteristic time", "transportation cost", "optimal allocation", "oracle answer", "top-m identification", "thresholding bandit", "ε-best arm", "Top Two", "transductive linear bandit"]
+roadmap = "Identification"
+folders = { LMLExplore = ["Identification/Task"] }
+
+[[topic]]
+id = "identification-lower-bounds"
+title = "Lower bounds for identification"
+parent = "identification"
+summary = "How many samples a δ-correct algorithm needs: change of measure at the stopping time, the characteristic-time lower bound for best arm, ε-best arm, top-m and several correct answers, and lower bounds on the probability of error."
+synonyms = ["lower bound", "sample complexity lower bound", "change of measure", "δ-correct", "kl(δ, 1 - δ)"]
+roadmap = "Identification"
+folders.LMLExplore = [
+  "Identification/ChangeOfMeasure", "Identification/LowerBound",
+  "Identification/EpsBestArmLowerBound", "Identification/TopMLowerBound",
+  "Identification/MultipleAnswerLowerBound", "Identification/ErrorLowerBound",
+]
+
+[[topic]]
+id = "track-and-stop"
+title = "Track-and-Stop and GLR stopping rules"
+parent = "identification"
+summary = "Asymptotically optimal fixed-confidence identification: generalized likelihood ratio stopping rules with δ-correct thresholds, tracking and game-based sampling rules, and Track-and-Stop."
+synonyms = ["Track-and-Stop", "GLRT", "generalized likelihood ratio test", "Chernoff stopping rule", "D-tracking", "C-tracking", "sticky Track-and-Stop", "asymptotic optimality", "game-based sampling", "forced exploration"]
+roadmap = "Identification"
+folders.LMLExplore = [
+  "Identification/GLR", "Identification/AlmostSure", "Identification/AsymptoticOptimality",
+  "Identification/BernoulliThreshold", "Identification/ExpFamilyThreshold",
+  "Identification/GaussianThreshold", "Identification/LinearThreshold",
+  "Identification/TrackAndStop", "Identification/StickyTrackAndStop", "Identification/Tracking",
+  "Identification/CTracking", "Identification/DTracking", "Identification/CumulativeTracking",
+  "Identification/ForcedExploration", "Identification/GameSampling",
+  "Identification/OptimisticSaddlePoint", "Identification/Task/BestArm/TrackAndStop",
+]
+
+[[topic]]
+id = "elimination-algorithms"
+title = "Elimination and confidence-bound algorithms"
+parent = "identification"
+summary = "Successive elimination, median elimination, phased elimination, LUCB and KL-LUCB, and the confidence bounds they compare."
+synonyms = ["successive elimination", "median elimination", "phased elimination", "LUCB", "KL-LUCB", "PAC", "action elimination"]
+roadmap = "Identification"
+folders.LMLExplore = [
+  "Identification/SuccessiveElimination", "Identification/MedianElimination",
+  "Identification/PhasedElimination", "Identification/LUCB", "Identification/KLLUCB",
+  "Identification/ConfidenceBound",
+]
+
+[[topic]]
+id = "fixed-budget"
+title = "Fixed-budget identification"
+parent = "identification"
+summary = "Identification with a given number of samples: successive rejects, sequential halving, static proportions, the complexities H₁ and H₂, and lower bounds on the probability of error through difficulty ratios."
+synonyms = ["fixed budget", "probability of error", "successive rejects", "sequential halving", "static proportions", "difficulty ratio", "recommendation rule"]
+roadmap = "Identification"
+folders.LMLExplore = [
+  "Identification/FixedBudget", "Identification/SuccessiveRejects",
+  "Identification/SequentialHalving", "Identification/Complexity",
+  "Identification/DifficultyRatio", "Identification/StaticProportions",
+  "Identification/MinimaxLowerBound", "Identification/Task/BestArm/DifficultyRatio",
+  "Identification/Task/BestArm/MinimaxLowerBound", "Identification/Task/BestArm/StaticProportions",
+  "Identification/Task/Threshold/DifficultyRatio", "Identification/Task/Threshold/StaticProportions",
+  "Identification/Task/HalfSpace/DifficultyRatio", "Identification/Task/Recommendation",
+]
+
+[[topic]]
+id = "design-rate"
+title = "Identification at the rate of the designs"
+parent = "identification"
+summary = "Identification through e-variables: the rate D* of the designs, experts that determine it, and one algorithm that learns the design and attains the characteristic time, on exponential families and on nonparametric classes."
+synonyms = ["rate of the designs", "design rate", "experts", "learning the design", "nonparametric identification", "Wald inequality with a design", "e-variables"]
+roadmap = "Identification"
+folders.LMLExplore = [
+  "Identification/DesignLearning", "Identification/DesignRateLowerBound",
+  "Identification/Task/DesignRate", "Identification/Task/Expert",
+  "Identification/Task/BestArm/DesignRate",
+]
 
 [[topic]]
 id = "online-learning"
 title = "Online learning"
 section = "learning"
 summary = "Online convex optimization: the regret of follow the regularized leader, mirror descent, exponential weights and parameter-free methods."
-synonyms = ["online convex optimization", "OCO", "regret", "prediction with expert advice", "Hedge"]
+synonyms = ["online convex optimization", "OCO", "regret", "prediction with expert advice", "Hedge", "no-regret dynamics"]
 roadmap = "OnlineLearning"
 folders = { LMLExplore = ["OnlineLearning"] }
 
@@ -95,10 +228,16 @@ folders = { LMLExplore = ["OnlineLearning"] }
 id = "ftrl-mirror-descent"
 title = "Follow the regularized leader and mirror descent"
 parent = "online-learning"
-summary = "FTRL, mirror descent and online gradient descent, with adaptive learning rates, exponential weights and AdaHedge."
-synonyms = ["FTRL", "online mirror descent", "OMD", "online gradient descent", "AdaGrad", "exponential weights", "AdaHedge", "optimistic"]
+summary = "FTRL, mirror descent and online gradient descent, with adaptive learning rates, optimism and delays, exponential weights, Gibbs mixtures, AdaHedge and the Vovk–Azoury–Warmuth forecaster."
+synonyms = ["FTRL", "online mirror descent", "OMD", "online gradient descent", "AdaGrad", "exponential weights", "AdaHedge", "optimistic", "online Newton step", "Vovk–Azoury–Warmuth", "Gibbs mixture", "Weighted Average Algorithm", "Tsallis"]
 roadmap = "OnlineLearning"
-folders = { LMLExplore = ["OnlineLearning/FTRL", "OnlineLearning/MirrorDescent", "OnlineLearning/SubgradientDescent", "OnlineLearning/ExponentialWeights", "OnlineLearning/ExponentiatedGradient", "OnlineLearning/AdaHedge", "OnlineLearning/AdaptiveRate", "OnlineLearning/LocalNorm"] }
+folders.LMLExplore = [
+  "OnlineLearning/FTRL", "OnlineLearning/MirrorDescent", "OnlineLearning/SubgradientDescent",
+  "OnlineLearning/ExponentialWeights", "OnlineLearning/ExponentiatedGradient",
+  "OnlineLearning/AdaHedge", "OnlineLearning/AdaptiveRate", "OnlineLearning/LocalNorm",
+  "OnlineLearning/Tsallis", "OnlineLearning/UnitBallPotential", "OnlineLearning/GibbsMixture",
+  "OnlineLearning/WeightedAverage",
+]
 
 [[topic]]
 id = "parameter-free"
@@ -107,7 +246,12 @@ parent = "online-learning"
 summary = "Online learning without a tuned learning rate, through coin betting and the Krichevsky–Trofimov bettor."
 synonyms = ["coin betting", "Krichevsky–Trofimov", "unconstrained online learning", "parameter-free"]
 roadmap = "OnlineLearning"
-folders = { LMLExplore = ["OnlineLearning/CoinBetting", "OnlineLearning/ConstantFractionBettor", "OnlineLearning/ExpertsBetting", "OnlineLearning/KrichevskyTrofimov", "OnlineLearning/ParameterFree", "OnlineLearning/UnconstrainedLowerBound", "OnlineLearning/Reduction"] }
+folders.LMLExplore = [
+  "OnlineLearning/CoinBetting", "OnlineLearning/ConstantFractionBettor",
+  "OnlineLearning/ExpertsBetting", "OnlineLearning/KrichevskyTrofimov",
+  "OnlineLearning/ParameterFree", "OnlineLearning/UnconstrainedLowerBound",
+  "OnlineLearning/Reduction",
+]
 
 [[topic]]
 id = "online-to-batch"
@@ -122,10 +266,46 @@ folders = { LMLExplore = ["OnlineLearning/OnlineToBatch"] }
 id = "mdp"
 title = "Markov decision processes"
 section = "learning"
-summary = "Bellman equations, value and policy iteration, for finite-horizon, discounted and episodic Markov decision processes."
-synonyms = ["MDP", "Bellman equation", "dynamic programming", "value iteration", "policy iteration", "planning"]
+summary = "Policies and their values, Bellman equations, value and policy iteration, for discounted, finite-horizon, episodic and average-reward Markov decision processes."
+synonyms = ["MDP", "Bellman equation", "dynamic programming", "planning", "occupancy measure", "performance difference lemma", "simulation lemma"]
 roadmap = "ReinforcementLearning"
-folders = { LMLExplore = ["MarkovDecisionProcess", "Analysis/FixedPoint", "Probability/MarkovChain"] }
+folders = { LMLExplore = ["MarkovDecisionProcess", "Probability/MarkovChain/DiscountedReturn"] }
+
+[[topic]]
+id = "dynamic-programming"
+title = "Value iteration and policy iteration"
+parent = "mdp"
+summary = "The Bellman operators and the optimality equation of discounted MDPs, value iteration and its stopping rules, policy iteration, modified policy iteration and action elimination, on abstract dynamic programming."
+synonyms = ["value iteration", "policy iteration", "modified policy iteration", "Bellman operator", "Bellman optimality equation", "contraction", "Blackwell's conditions", "action elimination"]
+roadmap = "ReinforcementLearning"
+folders.LMLExplore = [
+  "MarkovDecisionProcess/Bellman", "MarkovDecisionProcess/Optimality",
+  "MarkovDecisionProcess/Comparison", "MarkovDecisionProcess/ValueIteration",
+  "MarkovDecisionProcess/PolicyIteration", "MarkovDecisionProcess/ModifiedPolicyIteration",
+  "MarkovDecisionProcess/ActionElimination", "MarkovDecisionProcess/TieBreaking",
+  "Analysis/FixedPoint/DynamicProgramming", "Analysis/FixedPoint/OrderUnit",
+]
+
+[[topic]]
+id = "episodic-mdp"
+title = "Finite-horizon and episodic MDPs"
+parent = "mdp"
+summary = "Backward induction and optimal policies over a finite horizon, and the values, occupancy measures, greedy and pessimistic policies and value-difference identities of episodic MDPs."
+synonyms = ["finite horizon", "episodic MDP", "backward induction", "H-step policy", "pessimism"]
+roadmap = "ReinforcementLearning"
+folders = { LMLExplore = ["MarkovDecisionProcess/Episodic", "MarkovDecisionProcess/BackwardInduction"] }
+
+[[topic]]
+id = "average-reward"
+title = "Average reward"
+parent = "mdp"
+summary = "The gain and the bias of a stationary policy, the span seminorm, relative value iteration and the vanishing-discount approach."
+synonyms = ["average reward", "gain", "bias", "relative value iteration", "span seminorm", "vanishing discount", "topical maps"]
+roadmap = "ReinforcementLearning"
+folders.LMLExplore = [
+  "MarkovDecisionProcess/AverageReward", "Analysis/FixedPoint/SpanSeminorm",
+  "Analysis/FixedPoint/VanishingDiscount",
+]
 
 [[topic]]
 id = "reinforcement-learning"
@@ -158,8 +338,8 @@ folders = { LMLExplore = ["ReinforcementLearning/Generative"] }
 id = "policy-gradient"
 title = "Policy gradients"
 parent = "reinforcement-learning"
-summary = "The policy gradient theorem, softmax policies and the natural policy gradient."
-synonyms = ["policy gradient theorem", "natural policy gradient", "softmax policies", "policy optimization"]
+summary = "The policy gradient theorem, softmax policies, the natural policy gradient, policy mirror descent and conservative policy iteration."
+synonyms = ["policy gradient theorem", "natural policy gradient", "softmax policies", "policy optimization", "policy mirror descent", "conservative policy iteration"]
 roadmap = "ReinforcementLearning"
 folders = { LMLExplore = ["ReinforcementLearning/PolicyOptimization"] }
 
@@ -170,36 +350,83 @@ id = "e-values"
 title = "E-values and anytime-valid inference"
 section = "statistics"
 summary = "E-variables, e-processes and test supermartingales: tests and confidence sequences that stay valid whenever one stops."
-synonyms = ["e-values", "e-variables", "anytime-valid", "safe testing", "testing by betting", "confidence sequences"]
+synonyms = ["e-values", "e-variables", "anytime-valid", "safe testing", "testing by betting", "p-to-e calibrator", "post-hoc validity"]
 roadmap = "EValues"
 folders = { Statlib = ["EValues"], LMLExplore = ["EValues"] }
+
+[[topic]]
+id = "numeraire"
+title = "Optimal e-variables and the numeraire"
+parent = "e-values"
+summary = "The e-variables of largest expected logarithm: the numeraire, log-optimal and GROW e-variables, the reverse information projection, the effective null, nulls given by constraints, and admissibility."
+synonyms = ["numeraire", "log-optimal", "GROW", "growth-rate optimal", "reverse information projection", "RIPr", "effective null", "e-power", "utility", "admissible e-variable"]
+roadmap = "EValues"
+folders.Statlib = [
+  "EValues/Numeraire", "EValues/NumeraireExistence", "EValues/Product", "EValues/RIPr",
+  "EValues/Utility",
+]
+folders.LMLExplore = [
+  "EValues/Numeraire", "EValues/Admissible", "EValues/KLInf", "EValues/DPI",
+  "EValues/EffectiveSet", "EValues/ConstraintNull", "EValues/Utility", "EValues/CondEVariable",
+  "EValues/PartitionDivergence", "EValues/ScaleFamily", "EValues/TTest", "EValues/TwoSample",
+  "EValues/Examples/TwoSample", "EValues/Examples/Numeraire",
+]
 
 [[topic]]
 id = "e-processes"
 title = "E-processes and test supermartingales"
 parent = "e-values"
 summary = "Evidence that accumulates over time: e-processes, test supermartingales, betting, and what they can and cannot detect."
-synonyms = ["test martingale", "test supermartingale", "Ville's inequality", "universal inference", "likelihood ratio process", "betting"]
+synonyms = ["test martingale", "test supermartingale", "Ville's inequality", "universal inference", "likelihood ratio process", "betting", "composite strong law"]
 roadmap = "EValues"
-folders = { LMLExplore = ["EValues/EProcess", "EValues/TestSupermartingale", "EValues/Betting", "EValues/PowerOne", "EValues/SubGaussian"] }
+folders.LMLExplore = [
+  "EValues/EProcess", "EValues/TestSupermartingale", "EValues/Betting", "EValues/PowerOne",
+  "EValues/SubGaussian", "EValues/CompositeStrongLaw",
+]
 
 [[topic]]
-id = "numeraire"
-title = "The numeraire and optimal growth"
+id = "confidence-sequences"
+title = "Confidence sequences"
 parent = "e-values"
-summary = "The log-optimal e-variable against a composite null, its existence, and how fast evidence can grow."
-synonyms = ["numeraire", "growth rate", "GRO", "log-optimal", "reverse information projection", "utility"]
+summary = "Confidence sets and confidence sequences from e-values and e-processes, sub-ψ processes with their linear and stitched boundaries, and admissible confidence sequences."
+synonyms = ["confidence sequence", "anytime-valid confidence interval", "time-uniform boundary", "sub-ψ process", "stitching", "line-crossing inequality", "e-confidence set"]
 roadmap = "EValues"
-folders = { Statlib = ["EValues/Numeraire", "EValues/NumeraireExistence", "EValues/Product", "EValues/RIPr", "EValues/Utility"], LMLExplore = ["EValues/Numeraire", "EValues/BipolarRate", "EValues/ConstraintNull", "EValues/EffectiveSet", "EValues/TwoSample", "EValues/Utility"] }
+folders.LMLExplore = [
+  "EValues/Confidence", "EValues/SubPsi", "EValues/LinearBoundary", "EValues/StitchedBoundary",
+]
+
+[[topic]]
+id = "bipolar-rate"
+title = "Growth rates and the bipolar rate"
+parent = "e-values"
+summary = "How fast evidence can grow against an i.i.d. null: the bipolar rate, a Stein lemma for composite nulls, e-processes and sequential tests that attain it, expected stopping times, and designs with several sources."
+synonyms = ["bipolar rate", "optimal growth rate", "Stein's lemma", "Bahadur slope", "expected stopping time", "sequential test", "rate of the designs", "large deviations", "i.i.d. saturation"]
+roadmap = "EValues"
+folders = { LMLExplore = ["EValues/BipolarRate", "EValues/Examples/BipolarRate"] }
 
 [[topic]]
 id = "e-multiple-testing"
 title = "Multiple testing with e-values"
 parent = "e-values"
 summary = "The e-BH procedure, the e-closure principle, and merging e-values."
-synonyms = ["e-BH", "false discovery rate", "FDR", "closure principle", "merging e-values"]
+synonyms = ["e-BH", "false discovery rate", "FDR", "closure principle", "merging e-values", "online multiple testing"]
 roadmap = "EValues"
-folders = { LMLExplore = ["EValues/MultipleTesting", "EValues/Merging"] }
+folders.LMLExplore = [
+  "EValues/MultipleTesting", "EValues/Merging", "EValues/Examples/MultipleTesting",
+  "EValues/Examples/Merging",
+]
+
+[[topic]]
+id = "e-exchangeability"
+title = "Exchangeability, conformal prediction and change detection"
+parent = "e-values"
+summary = "E-values for i.i.d. samples, exchangeability and invariance under a group, conformal e-prediction, e-detectors for change detection, and two-sample testing by betting."
+synonyms = ["exchangeability", "conformal prediction", "conformal e-prediction", "change detection", "e-detector", "two-sample test", "group invariance", "testing i.i.d."]
+roadmap = "EValues"
+folders.LMLExplore = [
+  "EValues/Exchangeable", "EValues/IIDSample", "EValues/Conformal", "EValues/EDetector",
+  "EValues/TwoSample/Betting", "EValues/Null/Invariant", "EValues/Null/Involution",
+]
 
 [[topic]]
 id = "testing"
@@ -245,17 +472,17 @@ folders = { Statlib = ["Divergence/Renyi", "Divergence/Hellinger", "Divergence/C
 id = "information-theory"
 title = "Information theory"
 section = "statistics"
-summary = "Mutual information, the method of types, Sanov's bound, and the Krichevsky–Trofimov mixture."
-synonyms = ["mutual information", "method of types", "Sanov's theorem", "Krichevsky–Trofimov", "universal coding"]
+summary = "Mutual information, the method of types, Sanov's bound, and the Krichevsky–Trofimov and Laplace mixtures."
+synonyms = ["mutual information", "method of types", "Sanov's theorem", "Krichevsky–Trofimov", "Laplace mixture", "universal coding"]
 folders = { Statlib = ["Divergence/MutualInformation"], LMLExplore = ["InformationTheory"] }
 
 [[topic]]
 id = "inference"
 title = "Statistical inference and decision theory"
 section = "statistics"
-summary = "Estimators and their risk, quadratic mean differentiability, contiguity, and potential responses."
-synonyms = ["estimation", "risk", "Bayes risk", "minimax risk", "quadratic mean differentiability", "contiguity", "causal inference", "potential outcomes"]
-folders = { Statlib = ["Inference", "Contiguity", "Causal"] }
+summary = "Decision problems, their risks and Bayes estimators, quadratic mean differentiability, contiguity, and potential responses."
+synonyms = ["estimation", "risk", "Bayes risk", "Bayes estimator", "minimax risk", "0-1 loss", "quadratic mean differentiability", "contiguity", "causal inference", "potential outcomes"]
+folders = { Statlib = ["Inference", "Contiguity", "Causal", "ForMathlib/Probability/Decision"] }
 
 # ───────────────────────── Mathematical tools ─────────────────────────
 
@@ -263,65 +490,119 @@ folders = { Statlib = ["Inference", "Contiguity", "Causal"] }
 id = "probability"
 title = "Probability"
 section = "tools"
-summary = "Random variables and their laws, Markov kernels, conditioning, independence and exchangeability."
-synonyms = ["Markov kernel", "conditional distribution", "independence", "exchangeability", "product measure"]
+summary = "Random variables and their laws, independence, infinite products, exchangeability and laws of large numbers."
+synonyms = ["independence", "exchangeability", "product measure", "identically distributed", "law of large numbers", "random walk"]
 folders = { LML = ["ForMathlib/Probability"], Statlib = ["ForMathlib/Probability"], LMLExplore = ["Probability"] }
+
+[[topic]]
+id = "kernels"
+title = "Markov kernels and conditional laws"
+parent = "probability"
+summary = "Markov kernels, their compositions and composition-products, conditional distributions and conditional expectation kernels, posteriors, and Radon–Nikodym derivatives of kernels."
+synonyms = ["Markov kernel", "composition-product", "conditional distribution", "conditional probability", "disintegration", "posterior", "Bayes' formula", "Ionescu-Tulcea"]
+folders.LML = ["ForMathlib/Probability/Kernel", "ForMathlib/Probability/HasCondDistrib", "ForMathlib/Probability/ConditionalProbability"]
+folders.LMLExplore = ["Probability/Kernel", "Probability/HasCondDistrib", "Probability/ConditionalProbability"]
+folders.Statlib = ["ForMathlib/Probability/Kernel"]
+
+[[topic]]
+id = "markov-chains"
+title = "Markov chains and ergodicity"
+parent = "probability"
+summary = "The Markov property, uniform ergodicity and the Dobrushin coefficient, mixing times, primitive chains on finite spaces, the Poisson equation, resolvents and the mean ergodic theorem."
+synonyms = ["Markov chain", "ergodicity", "mixing time", "Dobrushin coefficient", "Poisson equation", "stochastic matrix", "mean ergodic theorem", "resolvent"]
+roadmap = "ReinforcementLearning"
+folders.LMLExplore = [
+  "Probability/MarkovChain", "Probability/Kernel/Dobrushin", "Probability/Kernel/MixingTime",
+  "Probability/Kernel/Poisson", "Probability/Kernel/Primitive", "Probability/Kernel/Matrix",
+  "Probability/Kernel/Operator", "Probability/Kernel/Resolvent", "Probability/Kernel/HorizonSum",
+  "Analysis/Normed/Operator/MeanErgodic", "LinearAlgebra/Matrix/Stochastic",
+]
 
 [[topic]]
 id = "concentration"
 title = "Concentration inequalities"
 parent = "probability"
 featured = true
-summary = "How far sums of random variables stray from their mean: Hoeffding, Bernstein, Bennett, Chernoff bounds and large deviations."
-synonyms = ["Hoeffding", "Bernstein", "Bennett", "Chernoff bound", "sub-Gaussian", "moment generating function", "Cramér's theorem", "large deviations"]
-folders = { LMLExplore = ["Probability/Moments", "Probability/LargeDeviations"] }
+summary = "How far sums of random variables stray from their mean: Hoeffding, Bernstein, Bennett, Chernoff bounds, sub-Gaussian and sub-exponential variables, and large deviations."
+synonyms = ["Hoeffding", "Bernstein", "Bennett", "Chernoff bound", "sub-Gaussian", "sub-exponential", "moment generating function", "Cramér's theorem", "large deviations"]
+folders = { LML = ["ForMathlib/Probability/Moments"], Statlib = ["ForMathlib/Probability/Moments"], LMLExplore = ["Probability/Moments", "Probability/LargeDeviations"] }
 
 [[topic]]
 id = "martingales"
 title = "Martingales and stopping times"
 parent = "probability"
-summary = "Martingale inequalities (Azuma–Hoeffding, Freedman, Doob, Ville), self-normalized bounds, and stopped processes."
-synonyms = ["Azuma–Hoeffding", "Freedman's inequality", "Doob's inequality", "Ville's inequality", "stopping time", "self-normalized"]
-folders = { LMLExplore = ["Probability/Martingale", "Probability/Process"] }
+summary = "Martingale inequalities (Azuma–Hoeffding, Freedman, Doob, Ville), self-normalized bounds, stopping times, filtrations and stopped processes."
+synonyms = ["Azuma–Hoeffding", "Freedman's inequality", "Doob's inequality", "Ville's inequality", "stopping time", "filtration", "hitting time", "optional stopping", "self-normalized"]
+folders = { LML = ["ForMathlib/Probability/Process"], Statlib = ["ForMathlib/Probability/Process"], LMLExplore = ["Probability/Martingale", "Probability/Process"] }
 
 [[topic]]
 id = "distributions"
 title = "Distributions and exponential families"
 parent = "probability"
-summary = "Bernoulli, Gaussian, Poisson, exponential and Beta laws, and exponential families with their Cramér–Chernoff bounds."
-synonyms = ["exponential family", "Bernoulli", "Gaussian", "Poisson", "Beta", "natural parameter"]
-folders = { LMLExplore = ["Probability/Distributions"] }
+summary = "Bernoulli, Gaussian, Poisson, exponential, Gamma and Beta laws, and exponential families with their Cramér–Chernoff bounds and posteriors."
+synonyms = ["exponential family", "Bernoulli", "Gaussian", "Poisson", "Gamma", "Beta", "natural parameter", "posterior", "Jeffreys prior"]
+folders = { Statlib = ["ForMathlib/Probability/Distributions"], LMLExplore = ["Probability/Distributions"] }
 
 [[topic]]
 id = "measure-theory"
 title = "Measure and integration"
 section = "tools"
-summary = "Measures, integrals, Radon–Nikodym derivatives, conditional expectations and measurability."
-synonyms = ["Lebesgue integral", "Radon–Nikodym derivative", "conditional expectation", "measurability", "absolute continuity"]
+summary = "Measures, integrals, product measures, conditional expectations and measurability."
+synonyms = ["Lebesgue integral", "conditional expectation", "measurability", "product measure", "extended integral"]
 folders = { LML = ["ForMathlib/MeasureTheory"], Statlib = ["ForMathlib/MeasureTheory"], LMLExplore = ["MeasureTheory"] }
+
+[[topic]]
+id = "radon-nikodym"
+title = "Densities and Radon–Nikodym derivatives"
+parent = "measure-theory"
+summary = "Absolute continuity, densities and Radon–Nikodym derivatives, the Lebesgue and Hahn decompositions, and log-likelihood ratios."
+synonyms = ["Radon–Nikodym derivative", "density", "absolute continuity", "Lebesgue decomposition", "Hahn decomposition", "log-likelihood ratio", "mutually singular"]
+folders.LML = [
+  "ForMathlib/MeasureTheory/Measure/Decomposition", "ForMathlib/MeasureTheory/Measure/WithDensity",
+  "ForMathlib/MeasureTheory/Measure/AbsolutelyContinuous",
+]
+folders.LMLExplore = [
+  "MeasureTheory/Measure/Decomposition", "MeasureTheory/Measure/WithDensity",
+  "MeasureTheory/Measure/LogLikelihoodRatio", "MeasureTheory/Measure/AbsolutelyContinuousSet",
+]
+folders.Statlib = ["ForMathlib/MeasureTheory/Measure/Decomposition", "ForMathlib/MeasureTheory/Measure/LogLikelihoodRatio"]
+
+[[topic]]
+id = "spaces-of-measures"
+title = "Spaces of measures"
+parent = "measure-theory"
+summary = "The total variation distance, convergence in distribution and Prokhorov's theorem, setwise convergence, convex and σ-convex sets of measures, and finitely additive measures with the Yosida–Hewitt decomposition."
+synonyms = ["total variation", "weak convergence", "convergence in distribution", "Prokhorov's theorem", "setwise convergence", "finitely additive measure", "Yosida–Hewitt", "σ-convex"]
+folders.LMLExplore = [
+  "MeasureTheory/Measure/TotalVariation", "MeasureTheory/Measure/Prokhorov",
+  "MeasureTheory/Measure/SetwiseConvergence", "MeasureTheory/Measure/ProbabilityMeasure",
+  "MeasureTheory/Measure/Convex", "MeasureTheory/Measure/SigmaConvex",
+  "MeasureTheory/Measure/TauEnvelope", "MeasureTheory/Measure/AddContent",
+  "MeasureTheory/OuterMeasure/OfAddContent",
+]
 
 [[topic]]
 id = "convex-analysis"
 title = "Convex analysis and optimization"
 section = "tools"
 summary = "Convex functions, conjugates, Bregman divergences, subgradients and saddle points, as online learning and statistics use them."
-synonyms = ["Bregman divergence", "convex conjugate", "Fenchel duality", "subgradient", "strong convexity", "Jensen's inequality", "saddle point"]
+synonyms = ["Bregman divergence", "convex conjugate", "Fenchel duality", "subgradient", "strong convexity", "Legendre function", "Jensen's inequality", "saddle point", "Lagrange duality"]
 folders = { LML = ["ForMathlib/Analysis"], LMLExplore = ["Analysis/Convex", "Optimization", "Geometry/Convex"] }
 
 [[topic]]
 id = "linear-algebra"
-title = "Least squares and optimal designs"
+title = "Linear algebra, least squares and optimal designs"
 section = "tools"
-summary = "Regularized least squares, design matrices, the elliptical potential lemma and Kiefer–Wolfowitz optimal designs."
-synonyms = ["ridge regression", "least squares", "elliptical potential lemma", "optimal design", "Kiefer–Wolfowitz", "Moore–Penrose inverse", "matrices"]
+summary = "Matrices and operators on inner product spaces, regularized least squares, design matrices, the elliptical potential lemma and Kiefer–Wolfowitz optimal designs."
+synonyms = ["ridge regression", "least squares", "elliptical potential lemma", "optimal design", "Kiefer–Wolfowitz", "Moore–Penrose inverse", "matrices", "positive operators"]
 folders = { LMLExplore = ["Analysis/InnerProductSpace", "Analysis/Matrix", "Analysis/CStarAlgebra", "LinearAlgebra"] }
 
 [[topic]]
 id = "real-analysis"
 title = "Real analysis and inequalities"
 section = "tools"
-summary = "Elementary inequalities, the logarithm and exponential, special functions, sums and asymptotics."
-synonyms = ["inequalities", "logarithm", "exponential", "Gamma function", "Lambert function", "harmonic numbers", "asymptotics", "series"]
+summary = "Elementary inequalities, the logarithm and exponential, special functions, normed spaces, sums and asymptotics."
+synonyms = ["inequalities", "logarithm", "exponential", "Gamma function", "Lambert function", "harmonic numbers", "asymptotics", "series", "normed spaces"]
 folders = { LMLExplore = ["Analysis", "Algebra", "NumberTheory"], Statlib = ["ForMathlib/Analysis"] }
 
 [[topic]]
@@ -334,11 +615,11 @@ folders = { LMLExplore = ["Topology", "Order"], LML = ["ForMathlib/Order"], Stat
 
 [[topic]]
 id = "basics"
-title = "Numbers, sets and extended reals"
+title = "Numbers, sets, counting and extended reals"
 section = "tools"
-summary = "Extended reals and natural numbers, finite sets, counting and binomial coefficients."
-synonyms = ["ENNReal", "EReal", "extended reals", "finite sets", "binomial coefficients"]
-folders = { LMLExplore = ["Basic", "Data", "Logic"], LML = ["ForMathlib/Basic"], Statlib = ["ForMathlib"] }
+summary = "Extended reals and natural numbers, finite sets and counting, binomial coefficients, and cliques of graphs."
+synonyms = ["ENNReal", "EReal", "extended reals", "finite sets", "binomial coefficients", "Motzkin–Straus", "clique"]
+folders = { LMLExplore = ["Basic", "Data", "Logic", "Combinatorics", "GroupTheory"], LML = ["ForMathlib/Basic"], Statlib = ["ForMathlib"] }
 
 [[topic]]
 id = "tactics"
