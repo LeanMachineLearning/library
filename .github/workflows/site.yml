@@ -21,8 +21,9 @@ on:
   schedule:
     # After LMLExplore's own dataset (its build starts at 05:17 and 17:17 UTC and takes half an hour).
     - cron: '7 6,18 * * *'
-    # Every hour: the site again when a review was filed since (an evidence store moved).
-    - cron: '37 * * * *'
+    # Every 15 minutes (off the hour and off 06:07 and 18:07): the site again when a review was filed
+    # since (an evidence store moved).
+    - cron: '2,17,32,47 * * * *'
   workflow_dispatch:
     inputs:
       extract:
@@ -55,7 +56,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           FORCE: ${{ inputs.extract && 'true' || 'false' }}
-          HOURLY: ${{ github.event.schedule == '37 * * * *' && 'true' || 'false' }}
+          FREQUENT: ${{ github.event.schedule == '2,17,32,47 * * * *' && 'true' || 'false' }}
         run: |
           set -euo pipefail
           tag=$(gh release list -R LeanMachineLearning/LMLExplore --limit 60 --json tagName,createdAt \
@@ -71,9 +72,9 @@ jobs:
           echo "extract=$extract" >> "$GITHUB_OUTPUT"
           heads=$(for s in $STORES; do printf '%s=%s ' "$s" "$(gh api "repos/$s/commits/HEAD" --jq .sha)"; done)
           echo "heads=$heads" >> "$GITHUB_OUTPUT"
-          # The hourly run builds only when something moved since the site deployed.
+          # The 15-minute run builds only when something moved since the site deployed.
           build=true
-          if [ "$HOURLY" = true ] && [ "$extract" = false ]; then
+          if [ "$FREQUENT" = true ] && [ "$extract" = false ]; then
             deployed=$(curl -sf https://leanmachinelearning.org/library/data/build.json || echo '{}')
             now=$(python3 -c "import json,sys; print(json.dumps({'commit': sys.argv[1], 'stores': dict(h.split('=') for h in sys.argv[2].split())}, sort_keys=True))" "$commit" "$heads")
             was=$(python3 -c "import json,sys; d=json.loads(sys.argv[1]); print(json.dumps({'commit': d.get('commit'), 'stores': d.get('stores', {})}, sort_keys=True))" "$deployed")
@@ -256,7 +257,7 @@ jobs:
             --source "$RUNNER_TEMP/lmlexplore" --evidence "$RUNNER_TEMP/store/evidence" --imports "$RUNNER_TEMP/imports" \
             --literature "$ctx/literature/annotations.jsonl" --papers "$ctx/papers.json" --plans "$ctx/plans.json" \
             | tee -a "$GITHUB_STEP_SUMMARY"
-          # What this build is of, for the hourly check.
+          # What this build is of, for the 15-minute check.
           python3 -c "import json,sys; json.dump({'commit': sys.argv[1], 'stores': dict(h.split('=') for h in sys.argv[2].split())}, open(sys.argv[3], 'w'), sort_keys=True)" \
             "$COMMIT" "$HEADS" "$RUNNER_TEMP/site/data/build.json"
           du -sh "$RUNNER_TEMP/site"

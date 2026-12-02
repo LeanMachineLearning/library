@@ -22,7 +22,7 @@ reviewed in LML's), and `referee-site library`.
 | `site.toml` | the site: its libraries (each with its store and how it is written), navigation, sections, how to contribute |
 | `topics.toml` | which folders of which library make up each topic; titles and summaries are shown as written |
 | `scripts/roadmaps.py` | the roadmaps of [LMLRoadmaps](https://github.com/LeanMachineLearning/LMLRoadmaps) as the plans the site reads |
-| `.github/workflows/site.yml` | the build: twice a day after LMLExplore's dataset, and every hour when a review was filed |
+| `.github/workflows/site.yml` | the build: twice a day after LMLExplore's dataset, and every 15 minutes when a review was filed |
 
 The literature comes from LMLExplore's `scripts/literature/annotations.py`, run on the three
 libraries' dataset, and the papers from the `papers.json` LMLExplore's site publishes.
@@ -31,7 +31,7 @@ libraries' dataset, and the papers from the `papers.json` LMLExplore's site publ
 
 On a declaration's page, **Yes** and **No** open a short form in the store of its library, filled in
 for that declaration; intake records the answer under the account that filed it, and the site shows
-it within the hour. **Copy instructions for your AI** gives an agent what it needs to review from the
+it within half an hour. **Copy instructions for your AI** gives an agent what it needs to review from the
 command line.
 
 ## Building it locally
