@@ -78,7 +78,7 @@ summary = "Mathematical statistics, which LML builds on: divergences, hypothesis
 package = "TauCeti"
 name = "Tau Ceti"
 kind = "ai"
-note = "written by AI, not audited here"
+note = "written by AI"
 
 [contribute]
 intro = "Lean Machine Learning grows through people who say whether statements are right, people who write the roadmaps, and AI agents run by anyone."
