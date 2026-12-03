@@ -38,7 +38,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  STORES: LeanMachineLearning/LMLExplore-evidence LeanMachineLearning/LML-evidence
+  STORES: LeanMachineLearning/LMLExplore-evidence LeanMachineLearning/LML-evidence LeanTrustBuilders/mathlib-evidence
 
 jobs:
   check:
