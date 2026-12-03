@@ -27,10 +27,12 @@ reviewed in LML's), and `referee-site library`.
 The literature comes from LMLExplore's `scripts/literature/annotations.py`, run on the three
 libraries' dataset, and the papers from the `papers.json` LMLExplore's site publishes.
 
-A topic's main results are the claims of its modules, in the order the stores list them: the
-`claims` of [LMLExplore-evidence](https://github.com/LeanMachineLearning/LMLExplore-evidence)'s
-`evidence/store.json`, then those of LML-evidence's, for LML and Statlib. Choose them there; a
-topic none of whose results is claimed lists none.
+A topic's main results are the claims of its modules: the `claims` of the `evidence/store.json` of
+[LML-evidence](https://github.com/LeanMachineLearning/LML-evidence) (for LML and Statlib) and of
+[LMLExplore-evidence](https://github.com/LeanMachineLearning/LMLExplore-evidence), library by library
+in `site.toml`'s order, each in its store's order. Choose them there; a topic none of whose results
+is claimed lists none. A topic with claims has as key notions the definitions its claims are stated
+with, its own first; one without keeps every definition its modules' main sections name.
 
 ## Reviewing
 
@@ -42,7 +44,7 @@ command line.
 ## Building it locally
 
 ```bash
-pip install "referee-site @ git+https://github.com/LeanTrustBuilders/referee-site@v0.19.0"
+pip install "referee-site @ git+https://github.com/LeanTrustBuilders/referee-site@v0.20.0"
 python3 scripts/roadmaps.py --roadmaps path/to/LMLRoadmaps --out plans.json
 referee-site library --config site.toml --dataset DATASET --source path/to/LMLExplore --out site/ \
   --evidence path/to/LMLExplore-evidence/evidence --imports IMPORTS \
