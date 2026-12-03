@@ -27,6 +27,11 @@ reviewed in LML's), and `referee-site library`.
 The literature comes from LMLExplore's `scripts/literature/annotations.py`, run on the three
 libraries' dataset, and the papers from the `papers.json` LMLExplore's site publishes.
 
+A topic's main results are the claims of its modules, in the order the stores list them: the
+`claims` of [LMLExplore-evidence](https://github.com/LeanMachineLearning/LMLExplore-evidence)'s
+`evidence/store.json`, then those of LML-evidence's, for LML and Statlib. Choose them there; a
+topic none of whose results is claimed lists none.
+
 ## Reviewing
 
 On a declaration's page, **Yes** and **No** open a short form in the store of its library, filled in
@@ -37,7 +42,7 @@ command line.
 ## Building it locally
 
 ```bash
-pip install "referee-site @ git+https://github.com/LeanTrustBuilders/referee-site@v0.15.0"
+pip install "referee-site @ git+https://github.com/LeanTrustBuilders/referee-site@v0.19.0"
 python3 scripts/roadmaps.py --roadmaps path/to/LMLRoadmaps --out plans.json
 referee-site library --config site.toml --dataset DATASET --source path/to/LMLExplore --out site/ \
   --evidence path/to/LMLExplore-evidence/evidence --imports IMPORTS \
