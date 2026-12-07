@@ -1,4 +1,4 @@
-# The topics of leanmachinelearning.org/library: which folders of LML, LMLExplore and Statlib make
+# The topics of leanmachinelearning.org/library: which folders of LMLCore, LMLExplore and Statlib make
 # up each subject. Drafted from the folders, module titles and roadmaps; correct it freely. The
 # titles and summaries are shown on the site as written here.
 #
@@ -12,7 +12,7 @@
 #   summary   one line, for the topic's card
 #   synonyms  what readers may search for
 #   roadmap   its roadmap: a directory of LMLRoadmaps
-#   folders   for each library (LML, LMLExplore, Statlib), paths relative to the library's root
+#   folders   for each library (LMLCore, LMLExplore, Statlib), paths relative to the library's root
 #             (LeanMachineLearning/, LMLExplore/, Statlib/): folders, or single files without .lean.
 #             A file belongs to the topic with the longest path that contains it, so a subfolder or
 #             a file can go to a more specific topic than its folder.
@@ -25,7 +25,7 @@ title = "Sequential learning"
 section = "learning"
 summary = "Algorithms, environments and histories: the probability space of a learner interacting with its environment, stopping rules, sums of rewards and Wald's identities."
 synonyms = ["algorithm-environment interaction", "histories", "policies", "online decision making", "stopping rule", "Wald's identity"]
-folders = { LML = ["SequentialLearning"], LMLExplore = ["SequentialLearning"] }
+folders = { LMLCore = ["SequentialLearning"], LMLExplore = ["SequentialLearning"] }
 
 [[topic]]
 id = "sequential-deviations"
@@ -47,7 +47,7 @@ title = "Change of measure and the divergence decomposition"
 parent = "sequential-learning"
 summary = "How well the history tells two environments apart: the divergence decomposition, likelihood ratios of histories, and the Bretagnolle–Huber and Pinsker inequalities that lower bounds rest on."
 synonyms = ["divergence decomposition", "change of measure", "likelihood ratio", "Bretagnolle–Huber", "Pinsker", "algorithm density", "lower bound"]
-folders.LML = ["SequentialLearning/AlgorithmDensity", "SequentialLearning/AlgorithmDensityBayes", "SequentialLearning/DivergenceDecomposition"]
+folders.LMLCore = ["SequentialLearning/AlgorithmDensity", "SequentialLearning/AlgorithmDensityBayes", "SequentialLearning/DivergenceDecomposition"]
 folders.LMLExplore = [
   "SequentialLearning/BretagnolleHuber", "SequentialLearning/ChangeOfMeasure",
   "SequentialLearning/DivergenceDecomposition", "SequentialLearning/HistoryDensity",
@@ -61,7 +61,7 @@ section = "learning"
 summary = "Algorithms that choose among arms to maximize their reward, and bounds on their regret."
 synonyms = ["multi-armed bandits", "regret", "exploration and exploitation"]
 roadmap = "Bandits"
-folders = { LML = ["Online/Bandit"], LMLExplore = ["Bandits"] }
+folders = { LMLCore = ["Online/Bandit"], LMLExplore = ["Bandits"] }
 
 [[topic]]
 id = "stochastic-bandits"
@@ -70,7 +70,7 @@ parent = "bandits"
 summary = "UCB, KL-UCB, MOSS and explore-then-commit: index policies, their regret, and the asymptotic optimality of UCB-type algorithms."
 synonyms = ["UCB", "upper confidence bound", "KL-UCB", "MOSS", "explore-then-commit", "ETC", "index policy", "asymptotic optimality"]
 roadmap = "Bandits"
-folders.LML = [
+folders.LMLCore = [
   "Online/Bandit/Algorithms/UCB", "Online/Bandit/Algorithms/ETC",
   "Online/Bandit/Algorithms/Regret/UCB", "Online/Bandit/Algorithms/Regret/ETC",
 ]
@@ -99,7 +99,7 @@ parent = "bandits"
 summary = "Thompson sampling for Gaussian, Bernoulli and Poisson arms, and Bayesian regret."
 synonyms = ["posterior sampling", "Bayesian regret", "Jeffreys prior"]
 roadmap = "Bandits"
-folders.LML = ["Online/Bandit/Algorithms/TS", "Online/Bandit/Algorithms/Regret/BayesRegretTS", "Online/Bandit/BayesRegret"]
+folders.LMLCore = ["Online/Bandit/Algorithms/TS", "Online/Bandit/Algorithms/Regret/BayesRegretTS", "Online/Bandit/BayesRegret"]
 folders.LMLExplore = ["Bandits/ThompsonSampling"]
 
 [[topic]]
@@ -131,7 +131,7 @@ featured = true
 summary = "Pure exploration: find the best arm, or answer another question about the arms, with fixed confidence or a fixed budget."
 synonyms = ["pure exploration", "best-arm identification", "BAI", "fixed confidence", "fixed budget", "Track-and-Stop", "sample complexity", "GLRT"]
 roadmap = "Identification"
-folders = { LML = ["SequentialLearning/IdentificationAlg"], LMLExplore = ["Identification", "Identification/Task/CorrectnessOnStop"] }
+folders = { LMLCore = ["SequentialLearning/IdentificationAlg"], LMLExplore = ["Identification", "Identification/Task/CorrectnessOnStop"] }
 
 [[topic]]
 id = "identification-tasks"
@@ -450,7 +450,7 @@ title = "Kullback–Leibler divergence"
 parent = "divergences"
 summary = "Relative entropy: its chain rule, data-processing inequality, and inequalities such as Bretagnolle–Huber."
 synonyms = ["relative entropy", "KL", "chain rule", "Bretagnolle–Huber", "Pinsker"]
-folders = { Statlib = ["Divergence/KullbackLeibler", "ForMathlib/InformationTheory"], LML = ["ForMathlib/InformationTheory"], LMLExplore = ["InformationTheory/KullbackLeibler"] }
+folders = { Statlib = ["Divergence/KullbackLeibler", "ForMathlib/InformationTheory"], LMLCore = ["ForMathlib/InformationTheory"], LMLExplore = ["InformationTheory/KullbackLeibler"] }
 
 [[topic]]
 id = "f-divergences"
@@ -492,7 +492,7 @@ title = "Probability"
 section = "tools"
 summary = "Random variables and their laws, independence, infinite products, exchangeability and laws of large numbers."
 synonyms = ["independence", "exchangeability", "product measure", "identically distributed", "law of large numbers", "random walk"]
-folders = { LML = ["ForMathlib/Probability"], Statlib = ["ForMathlib/Probability"], LMLExplore = ["Probability"] }
+folders = { LMLCore = ["ForMathlib/Probability"], Statlib = ["ForMathlib/Probability"], LMLExplore = ["Probability"] }
 
 [[topic]]
 id = "kernels"
@@ -500,7 +500,7 @@ title = "Markov kernels and conditional laws"
 parent = "probability"
 summary = "Markov kernels, their compositions and composition-products, conditional distributions and conditional expectation kernels, posteriors, and Radon–Nikodym derivatives of kernels."
 synonyms = ["Markov kernel", "composition-product", "conditional distribution", "conditional probability", "disintegration", "posterior", "Bayes' formula", "Ionescu-Tulcea"]
-folders.LML = ["ForMathlib/Probability/Kernel", "ForMathlib/Probability/HasCondDistrib", "ForMathlib/Probability/ConditionalProbability"]
+folders.LMLCore = ["ForMathlib/Probability/Kernel", "ForMathlib/Probability/HasCondDistrib", "ForMathlib/Probability/ConditionalProbability"]
 folders.LMLExplore = ["Probability/Kernel", "Probability/HasCondDistrib", "Probability/ConditionalProbability"]
 folders.Statlib = ["ForMathlib/Probability/Kernel"]
 
@@ -525,7 +525,7 @@ parent = "probability"
 featured = true
 summary = "How far sums of random variables stray from their mean: Hoeffding, Bernstein, Bennett, Chernoff bounds, sub-Gaussian and sub-exponential variables, and large deviations."
 synonyms = ["Hoeffding", "Bernstein", "Bennett", "Chernoff bound", "sub-Gaussian", "sub-exponential", "moment generating function", "Cramér's theorem", "large deviations"]
-folders = { LML = ["ForMathlib/Probability/Moments"], Statlib = ["ForMathlib/Probability/Moments"], LMLExplore = ["Probability/Moments", "Probability/LargeDeviations"] }
+folders = { LMLCore = ["ForMathlib/Probability/Moments"], Statlib = ["ForMathlib/Probability/Moments"], LMLExplore = ["Probability/Moments", "Probability/LargeDeviations"] }
 
 [[topic]]
 id = "martingales"
@@ -533,7 +533,7 @@ title = "Martingales and stopping times"
 parent = "probability"
 summary = "Martingale inequalities (Azuma–Hoeffding, Freedman, Doob, Ville), self-normalized bounds, stopping times, filtrations and stopped processes."
 synonyms = ["Azuma–Hoeffding", "Freedman's inequality", "Doob's inequality", "Ville's inequality", "stopping time", "filtration", "hitting time", "optional stopping", "self-normalized"]
-folders = { LML = ["ForMathlib/Probability/Process"], Statlib = ["ForMathlib/Probability/Process"], LMLExplore = ["Probability/Martingale", "Probability/Process"] }
+folders = { LMLCore = ["ForMathlib/Probability/Process"], Statlib = ["ForMathlib/Probability/Process"], LMLExplore = ["Probability/Martingale", "Probability/Process"] }
 
 [[topic]]
 id = "distributions"
@@ -549,7 +549,7 @@ title = "Measure and integration"
 section = "tools"
 summary = "Measures, integrals, product measures, conditional expectations and measurability."
 synonyms = ["Lebesgue integral", "conditional expectation", "measurability", "product measure", "extended integral"]
-folders = { LML = ["ForMathlib/MeasureTheory"], Statlib = ["ForMathlib/MeasureTheory"], LMLExplore = ["MeasureTheory"] }
+folders = { LMLCore = ["ForMathlib/MeasureTheory"], Statlib = ["ForMathlib/MeasureTheory"], LMLExplore = ["MeasureTheory"] }
 
 [[topic]]
 id = "radon-nikodym"
@@ -557,7 +557,7 @@ title = "Densities and Radon–Nikodym derivatives"
 parent = "measure-theory"
 summary = "Absolute continuity, densities and Radon–Nikodym derivatives, the Lebesgue and Hahn decompositions, and log-likelihood ratios."
 synonyms = ["Radon–Nikodym derivative", "density", "absolute continuity", "Lebesgue decomposition", "Hahn decomposition", "log-likelihood ratio", "mutually singular"]
-folders.LML = [
+folders.LMLCore = [
   "ForMathlib/MeasureTheory/Measure/Decomposition", "ForMathlib/MeasureTheory/Measure/WithDensity",
   "ForMathlib/MeasureTheory/Measure/AbsolutelyContinuous",
 ]
@@ -587,7 +587,7 @@ title = "Convex analysis and optimization"
 section = "tools"
 summary = "Convex functions, conjugates, Bregman divergences, subgradients and saddle points, as online learning and statistics use them."
 synonyms = ["Bregman divergence", "convex conjugate", "Fenchel duality", "subgradient", "strong convexity", "Legendre function", "Jensen's inequality", "saddle point", "Lagrange duality"]
-folders = { LML = ["ForMathlib/Analysis"], LMLExplore = ["Analysis/Convex", "Optimization", "Geometry/Convex"] }
+folders = { LMLCore = ["ForMathlib/Analysis"], LMLExplore = ["Analysis/Convex", "Optimization", "Geometry/Convex"] }
 
 [[topic]]
 id = "linear-algebra"
@@ -611,7 +611,7 @@ title = "Topology and order"
 section = "tools"
 summary = "Semicontinuity and Berge's maximum theorem, von Neumann's minimax theorem, contractions, suprema and infima."
 synonyms = ["semicontinuity", "Berge's maximum theorem", "minimax theorem", "contraction", "fixed point", "suprema"]
-folders = { LMLExplore = ["Topology", "Order"], LML = ["ForMathlib/Order"], Statlib = ["ForMathlib/Topology"] }
+folders = { LMLExplore = ["Topology", "Order"], LMLCore = ["ForMathlib/Order"], Statlib = ["ForMathlib/Topology"] }
 
 [[topic]]
 id = "basics"
@@ -619,7 +619,7 @@ title = "Numbers, sets, counting and extended reals"
 section = "tools"
 summary = "Extended reals and natural numbers, finite sets and counting, binomial coefficients, and cliques of graphs."
 synonyms = ["ENNReal", "EReal", "extended reals", "finite sets", "binomial coefficients", "Motzkin–Straus", "clique"]
-folders = { LMLExplore = ["Basic", "Data", "Logic", "Combinatorics", "GroupTheory"], LML = ["ForMathlib/Basic"], Statlib = ["ForMathlib"] }
+folders = { LMLExplore = ["Basic", "Data", "Logic", "Combinatorics", "GroupTheory"], LMLCore = ["ForMathlib/Basic"], Statlib = ["ForMathlib"] }
 
 [[topic]]
 id = "tactics"
@@ -627,4 +627,4 @@ title = "Tactics"
 section = "tools"
 summary = "Tactics for Markov kernels: lifting equalities of kernels, and reasoning with kernel morphisms."
 synonyms = ["lift_eq", "kernel_hom", "automation", "metaprogramming"]
-folders = { LML = ["Tactic"] }
+folders = { LMLCore = ["Tactic"] }

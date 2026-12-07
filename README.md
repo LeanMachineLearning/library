@@ -36,10 +36,8 @@ with, its own first; one without keeps every definition its modules' main sectio
 
 ## Reviewing
 
-On a declaration's page, **Yes** and **No** open a short form in the store of its library, filled in
-for that declaration; intake records the answer under the account that filed it, and the site shows
-it within half an hour. **Copy instructions for your AI** gives an agent what it needs to review from the
-command line.
+How to review a declaration is explained in the
+[contribution guide](https://leanmachinelearning.org/contribute/#review) of Lean Machine Learning.
 
 ## Building it locally
 
