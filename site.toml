@@ -20,7 +20,7 @@ label = "Formalize"
 href = "https://leanmachinelearning.org/formalize/"
 [[nav]]
 label = "Learn"
-href = "https://leanmachinelearning.org/LML/tutorial/"
+href = "https://leanmachinelearning.org/tutorial/"
 [[nav]]
 label = "Contribute"
 href = "https://leanmachinelearning.org/contribute/"
