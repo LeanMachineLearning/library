@@ -42,7 +42,7 @@ How to review a declaration is explained in the
 ## Building it locally
 
 ```bash
-pip install "referee-site @ git+https://github.com/LeanTrustBuilders/referee-site@v0.23.0"
+pip install "referee-site @ git+https://github.com/LeanTrustBuilders/referee-site@v0.25.0"
 python3 scripts/roadmaps.py --roadmaps path/to/LMLRoadmaps --out plans.json
 referee-site library --config site.toml --dataset DATASET --source path/to/LMLExplore --out site/ \
   --evidence path/to/LMLExplore-evidence/evidence --imports IMPORTS \
