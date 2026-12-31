@@ -9,8 +9,9 @@ name: Site
 #   extract  builds LMLExplore's workspace, LML and Statlib whole, and extracts the three libraries as
 #            one dataset (trust-extract with three roots);
 #   site     publishes the dataset as the release dataset-<commit12> of this repository (or takes the
-#            one published already), gathers the roadmaps, the literature annotations, the papers and
-#            the evidence stores, and builds the site with referee-site;
+#            one published already), gathers the roadmaps, the literature annotations, the papers,
+#            the evidence stores and the catalogue of characterizations, and builds the site with
+#            referee-site;
 #   deploy   deploys it to GitHub Pages;
 #   prune    deletes the dataset releases no build needs any more.
 #
@@ -39,6 +40,7 @@ concurrency:
 
 env:
   STORES: LeanMachineLearning/LMLExplore-evidence LeanMachineLearning/LML-evidence LeanTrustBuilders/mathlib-evidence
+  CATALOGUE: LeanMachineLearning/lmlexplore-catalogue
 
 jobs:
   check:
@@ -246,9 +248,32 @@ jobs:
           git clone -q --depth 1 https://github.com/LeanMachineLearning/LMLExplore-evidence "$RUNNER_TEMP/store"
           "$RUNNER_TEMP/venv/bin/evidence-store" fetch-imports --store "$RUNNER_TEMP/store/evidence" --out "$RUNNER_TEMP/imports"
 
+      # The characterizations of LMLExplore's definitions, theorems of a package of their own: merged into
+      # the libraries' dataset for the site only, which shows them on the definitions' pages ("What pins
+      # it down"). The dataset published above stays the libraries'. The merge refuses a catalogue that
+      # was built against other versions of the declarations they share; the site is then built without it.
+      - name: Merge the catalogue
+        id: catalogue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATASET: ${{ runner.temp }}/dataset
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/catalogue"; mkdir -p "$dir/dataset"
+          if tag=$(gh release list -R "$CATALOGUE" --limit 60 --json tagName,publishedAt \
+                --jq '[.[] | select(.tagName | startswith("dataset-"))] | sort_by(.publishedAt) | last | .tagName // empty') &&
+              [ -n "$tag" ] && gh release download "$tag" -R "$CATALOGUE" -p dataset.tar.gz -D "$dir" &&
+              tar -xzf "$dir/dataset.tar.gz" -C "$dir/dataset" &&
+              "$RUNNER_TEMP/venv/bin/evidence-core" merge --dataset "$DATASET" --add "$dir/dataset" --out "$dir/merged"; then
+            echo "dataset=$dir/merged" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::$CATALOGUE is not merged: the site is built without its characterizations"
+            echo "dataset=$DATASET" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build the site
         env:
-          DATASET: ${{ runner.temp }}/dataset
+          DATASET: ${{ steps.catalogue.outputs.dataset }}
           HEADS: ${{ needs.check.outputs.heads }}
         run: |
           set -euo pipefail

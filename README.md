@@ -27,6 +27,12 @@ reviewed in LML's), and `referee-site library`.
 The literature comes from LMLExplore's `scripts/literature/annotations.py`, run on the three
 libraries' dataset, and the papers from the `papers.json` LMLExplore's site publishes.
 
+The characterizations of LMLExplore's definitions, on their pages under "What pins it down", are the
+theorems of [lmlexplore-catalogue](https://github.com/LeanMachineLearning/lmlexplore-catalogue), whose
+newest dataset is merged into the libraries' for the site. They show while the catalogue is built on
+the same versions of what it shares with them, Mathlib's included: otherwise the run warns and builds
+the site without them.
+
 A topic's main results are the claims of its modules: the `claims` of the `evidence/store.json` of
 [LML-evidence](https://github.com/LeanMachineLearning/LML-evidence) (for LML and Statlib) and of
 [LMLExplore-evidence](https://github.com/LeanMachineLearning/LMLExplore-evidence), library by library
