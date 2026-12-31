@@ -280,7 +280,9 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
-  # The dataset releases kept: the newest three, and those of the last fourteen days.
+  # The dataset releases kept: the newest three, and those of the last fourteen days, by when they were
+  # published: a release's createdAt is the date of the commit it tags here, the same for all of them
+  # until main moves.
   prune:
     needs: site
     if: ${{ !cancelled() && needs.site.result == 'success' }}
@@ -296,11 +298,11 @@ jobs:
           import json, os, subprocess
           from datetime import datetime, timedelta, timezone
           repo = os.environ["GITHUB_REPOSITORY"]
-          out = subprocess.run(["gh", "release", "list", "-R", repo, "--limit", "1000", "--json", "tagName,createdAt"],
+          out = subprocess.run(["gh", "release", "list", "-R", repo, "--limit", "1000", "--json", "tagName,publishedAt"],
                                check=True, capture_output=True, text=True).stdout
-          datasets = sorted((r for r in json.loads(out) if r["tagName"].startswith("dataset-")), key=lambda r: r["createdAt"])
+          datasets = sorted((r for r in json.loads(out) if r["tagName"].startswith("dataset-")), key=lambda r: r["publishedAt"])
           cutoff = datetime.now(timezone.utc) - timedelta(days=14)
           for r in datasets[:-3]:
-              if datetime.fromisoformat(r["createdAt"].replace("Z", "+00:00")) < cutoff:
+              if datetime.fromisoformat(r["publishedAt"].replace("Z", "+00:00")) < cutoff:
                   print("deleting", r["tagName"])
                   subprocess.run(["gh", "release", "delete", r["tagName"], "-R", repo, "--cleanup-tag", "--yes"], check=True)
