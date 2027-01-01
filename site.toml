@@ -70,6 +70,19 @@ kind = "other"
 process = "The statistics library of the stat-lib project"
 summary = "Mathematical statistics, which LMLCore builds on: divergences, hypothesis testing, e-values."
 
+# The catalogues of theorems about the libraries' definitions (their characterizations, mostly), which
+# the build merges into the dataset (CATALOGUES in .github/workflows/site.yml).
+[[catalogue]]
+package = "LMLExploreCatalogue"
+name = "LMLExplore's catalogue"
+repo = "LeanMachineLearning/lmlexplore-catalogue"
+note = "theorems that say what LMLExplore's definitions mean, written outside the library"
+[[catalogue]]
+package = "LMLCatalogue"
+name = "LMLCore's catalogue"
+repo = "LeanTrustBuilders/lml-catalogue"
+note = "theorems that say what LMLCore's definitions mean, written outside the library"
+
 # Upstream packages drawn in graphs, as the site names them.
 [[upstream]]
 package = "TauCeti"
